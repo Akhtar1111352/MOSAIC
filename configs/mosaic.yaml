@@ -1,0 +1,57 @@
+# ============================================================
+#  MOSAIC Configuration
+#  Multi-geometry Oriented Self-Attention for Inter-stream Combination
+# ============================================================
+
+# ---- Encoder Settings ----
+encoder1: mms             # [whisper | xlsr | mms | wavlm | wav2vec2 | xvector | passt]
+encoder2: passt           # [whisper | xlsr | mms | wavlm | wav2vec2 | xvector | passt]
+freeze_encoders: true
+sample_rate: 16000
+
+# ---- CNN Tokenizer ----
+token_dim: 256            # Shared projection dimension D
+num_tokens: 16            # Number of output tokens N
+tokenizer_filters_1: 128  # First conv layer filters (paper: 128)
+tokenizer_filters_2: 64   # Second conv layer filters (paper: 64)
+tokenizer_kernel_size: 3
+
+# ---- Geometry Settings ----
+curvature: 1.0            # Hyperbolic curvature c
+manifold_eps: 1.0e-5      # Numerical stability for manifold ops
+
+# ---- Self-Attention ----
+attn_heads: 4             # Number of attention heads
+attn_dropout: 0.1
+attn_dim_feedforward: 512
+
+# ---- FCN Classifier Head ----
+# Architecture: D → 90 → 45 → 1  (from paper Sec. III-C)
+fcn_hidden1: 90
+fcn_hidden2: 45
+dropout: 0.3
+
+# ---- Baseline Mode ----
+# null → MOSAIC | fcn → standalone FCN | cnn → 1D-CNN baseline
+baseline_mode: null
+
+# ---- Training ----
+epochs: 50
+batch_size: 32
+lr: 1.0e-3
+optimizer: adam
+weight_decay: 1.0e-4
+early_stopping_patience: 10
+seed: 42
+
+# ---- Data ----
+data_dir: data/speechfake
+eval_data_dir: data/mlaad  # For out-of-domain evaluation
+output_dir: checkpoints/
+results_dir: results/
+log_dir: logs/
+
+# ---- Evaluation ----
+metric: eer
+tsne: false
+tsne_perplexity: 30
